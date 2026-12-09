@@ -1,0 +1,17 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - run: unzip -q -o app.zip -d app
+      - run: cargo install cargo-apk
+      - run: cd app && cargo apk build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: app/target/debug/apk/*.apk
