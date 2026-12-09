@@ -16,6 +16,8 @@ jobs:
       - run: unzip -q -o app.zip -d app
       - run: ls -R app | head -30
       - run: cargo install cargo-apk --version 0.10.0 --locked
+      - name: Install Android platform 33
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-33" "build-tools;33.0.2"
       - run: cd app && cargo apk build
       - uses: actions/upload-artifact@v4
         with:
